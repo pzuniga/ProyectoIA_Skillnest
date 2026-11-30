@@ -1,0 +1,170 @@
+{
+  "timestamp_utc": "2026-11-30T01:37:39.659975+00:00",
+  "vectorstore": "C:\\ProyectoIA_Skillnest\\vectorstore_iso14067_cs600_ov90",
+  "modelo_embeddings": "models/gemini-embedding-001",
+  "consultas": [
+    {
+      "pregunta": "¿En qué condiciones se pueden utilizar datos secundarios en un estudio de huella de carbono de producto?",
+      "k": 3,
+      "recuperados": 3,
+      "latencia_busqueda_ms": 431.53,
+      "resultados": [
+        {
+          "posicion": 1,
+          "id_chunk": "norma_abbd7cad47967fdb4a84c196_c0003",
+          "distancia": 0.40363,
+          "fuente": "NCh-ISO 14067:2019",
+          "apartado": "6.3.5",
+          "apartado_contenedor": "6.3.5",
+          "titulo": "Información y calidad de la información",
+          "tipo_contenido": "apartado",
+          "caracter": "cuerpo_normativo",
+          "pagina_pdf_inicio": 31,
+          "pagina_pdf_fin": 32,
+          "pagina_norma_inicio": 19,
+          "pagina_norma_fin": 20
+        },
+        {
+          "posicion": 2,
+          "id_chunk": "norma_abbd7cad47967fdb4a84c196_c0004",
+          "distancia": 0.41773,
+          "fuente": "NCh-ISO 14067:2019",
+          "apartado": "6.3.5",
+          "apartado_contenedor": "6.3.5",
+          "titulo": "Información y calidad de la información",
+          "tipo_contenido": "apartado",
+          "caracter": "cuerpo_normativo",
+          "pagina_pdf_inicio": 31,
+          "pagina_pdf_fin": 32,
+          "pagina_norma_inicio": 19,
+          "pagina_norma_fin": 20
+        },
+        {
+          "posicion": 3,
+          "id_chunk": "norma_765d91072a14b34f6eadb864_c0001",
+          "distancia": 0.49024,
+          "fuente": "NCh-ISO 14067:2019",
+          "apartado": "6.3.2",
+          "apartado_contenedor": "6.3.2",
+          "titulo": "Alcance de un estudio de la HCP",
+          "tipo_contenido": "apartado",
+          "caracter": "cuerpo_normativo",
+          "pagina_pdf_inicio": 28,
+          "pagina_pdf_fin": 29,
+          "pagina_norma_inicio": 16,
+          "pagina_norma_fin": 17
+        }
+      ]
+    },
+    {
+      "pregunta": "¿En qué condiciones se pueden utilizar datos secundarios en un estudio de huella de carbono de producto?",
+      "k": 6,
+      "recuperados": 6,
+      "latencia_busqueda_ms": 360.2,
+      "resultados": [
+        {
+          "posicion": 1,
+          "id_chunk": "norma_abbd7cad47967fdb4a84c196_c0003",
+          "distancia": 0.40363,
+          "fuente": "NCh-ISO 14067:2019",
+          "apartado": "6.3.5",
+          "apartado_contenedor": "6.3.5",
+          "titulo": "Información y calidad de la información",
+          "tipo_contenido": "apartado",
+          "caracter": "cuerpo_normativo",
+          "pagina_pdf_inicio": 31,
+          "pagina_pdf_fin": 32,
+          "pagina_norma_inicio": 19,
+          "pagina_norma_fin": 20
+        },
+        {
+          "posicion": 2,
+          "id_chunk": "norma_abbd7cad47967fdb4a84c196_c0004",
+          "distancia": 0.41773,
+          "fuente": "NCh-ISO 14067:2019",
+          "apartado": "6.3.5",
+          "apartado_contenedor": "6.3.5",
+          "titulo": "Información y calidad de la información",
+          "tipo_contenido": "apartado",
+          "caracter": "cuerpo_normativo",
+          "pagina_pdf_inicio": 31,
+          "pagina_pdf_fin": 32,
+          "pagina_norma_inicio": 19,
+          "pagina_norma_fin": 20
+        },
+        {
+          "posicion": 3,
+          "id_chunk": "norma_765d91072a14b34f6eadb864_c0001",
+          "distancia": 0.49024,
+          "fuente": "NCh-ISO 14067:2019",
+          "apartado": "6.3.2",
+          "apartado_contenedor": "6.3.2",
+          "titulo": "Alcance de un estudio de la HCP",
+          "tipo_contenido": "apartado",
+          "caracter": "cuerpo_normativo",
+          "pagina_pdf_inicio": 28,
+          "pagina_pdf_fin": 29,
+          "pagina_norma_inicio": 16,
+          "pagina_norma_fin": 17
+        },
+        {
+          "posicion": 4,
+          "id_chunk": "norma_e405b96e4c54e221e9a591e2_c0001",
+          "distancia": 0.50304,
+          "fuente": "NCh-ISO 14067:2019",
+          "apartado": "6.3.4.2",
+          "apartado_contenedor": "6.3.4.2",
+          "titulo": "Ajuste de los límites del sistema",
+          "tipo_contenido": "apartado",
+          "caracter": "cuerpo_normativo",
+          "pagina_pdf_inicio": 30,
+          "pagina_pdf_fin": 30,
+          "pagina_norma_inicio": 18,
+          "pagina_norma_fin": 18
+        },
+        {
+          "posicion": 5,
+          "id_chunk": "norma_6075fb199ebc92f4ed826398_c0000",
+          "distancia": 0.50332,
+          "fuente": "NCh-ISO 14067:2019",
+          "apartado": "3.1.6.3",
+          "apartado_contenedor": "3.1.6.3",
+          "titulo": "datos secundarios",
+          "tipo_contenido": "apartado",
+          "caracter": "cuerpo_normativo",
+          "pagina_pdf_inicio": 23,
+          "pagina_pdf_fin": 23,
+          "pagina_norma_inicio": 11,
+          "pagina_norma_fin": 11
+        },
+        {
+          "posicion": 6,
+          "id_chunk": "norma_8ff76b01edf568e785132666_c0000",
+          "distancia": 0.52685,
+          "fuente": "NCh-ISO 14067:2019",
+          "apartado": "5.6",
+          "apartado_contenedor": "5.6",
+          "titulo": "Pertinencia",
+          "tipo_contenido": "apartado",
+          "caracter": "cuerpo_normativo",
+          "pagina_pdf_inicio": 26,
+          "pagina_pdf_fin": 26,
+          "pagina_norma_inicio": 14,
+          "pagina_norma_fin": 14
+        }
+      ]
+    }
+  ],
+  "comparaciones": [
+    {
+      "pregunta": "¿En qué condiciones se pueden utilizar datos secundarios en un estudio de huella de carbono de producto?",
+      "k_primero": 3,
+      "k_segundo": 6,
+      "coincidencias_ids": 3,
+      "ids_adicionales_segundo": 3,
+      "latencia_primero_ms": 431.53,
+      "latencia_segundo_ms": 360.2
+    }
+  ],
+  "nota": "Distancias de Chroma; no equivalen a precisión. Los embeddings de las consultas consumen API."
+}

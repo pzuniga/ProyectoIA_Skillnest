@@ -1,0 +1,81 @@
+{
+  "estado_general": "provisional",
+  "total_preguntas": 3,
+  "evaluaciones": [
+    {
+      "pregunta": "¿Qué requisitos existen para utilizar factores de emisión específicos de un proveedor de electricidad?",
+      "criterio": "Requisitos y condiciones directamente pertinentes",
+      "estado": "provisional",
+      "alcance_revision": "12 chunks del apartado 6.4.9.4 y 1 chunk del apartado 5.12",
+      "total_chunks_relevantes": 5,
+      "resultados": [
+        {
+          "k": 3,
+          "chunks_recuperados": 3,
+          "chunks_relevantes_recuperados": 2,
+          "precision": 0.666667,
+          "recall": 0.4,
+          "f1": 0.5
+        },
+        {
+          "k": 6,
+          "chunks_recuperados": 6,
+          "chunks_relevantes_recuperados": 3,
+          "precision": 0.5,
+          "recall": 0.6,
+          "f1": 0.545455
+        }
+      ]
+    },
+    {
+      "pregunta": "¿En qué condiciones se pueden utilizar datos secundarios en un estudio de huella de carbono de producto?",
+      "criterio": "Condiciones de uso de datos secundarios, prioridad de datos primarios y documentación requerida",
+      "estado": "provisional",
+      "alcance_revision": "10 chunks del apartado 6.3.5 y 4 chunks complementarios recuperados por Chroma",
+      "total_chunks_relevantes": 5,
+      "resultados": [
+        {
+          "k": 3,
+          "chunks_recuperados": 3,
+          "chunks_relevantes_recuperados": 2,
+          "precision": 0.666667,
+          "recall": 0.4,
+          "f1": 0.5
+        },
+        {
+          "k": 6,
+          "chunks_recuperados": 6,
+          "chunks_relevantes_recuperados": 3,
+          "precision": 0.5,
+          "recall": 0.6,
+          "f1": 0.545455
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el procedimiento de asignación de emisiones entre coproductos según la NCh-ISO 14067:2019?",
+      "criterio": "Jerarquía de asignación, requisitos generales, aplicación uniforme y análisis de sensibilidad",
+      "estado": "provisional",
+      "alcance_revision": "6 chunks del apartado 6.4.6.2, 2 chunks del apartado 6.4.6.1 y 3 chunks complementarios recuperados por Chroma",
+      "total_chunks_relevantes": 7,
+      "resultados": [
+        {
+          "k": 3,
+          "chunks_recuperados": 3,
+          "chunks_relevantes_recuperados": 2,
+          "precision": 0.666667,
+          "recall": 0.285714,
+          "f1": 0.4
+        },
+        {
+          "k": 6,
+          "chunks_recuperados": 6,
+          "chunks_relevantes_recuperados": 2,
+          "precision": 0.333333,
+          "recall": 0.285714,
+          "f1": 0.307692
+        }
+      ]
+    }
+  ]
+}

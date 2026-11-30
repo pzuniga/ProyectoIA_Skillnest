@@ -1,0 +1,170 @@
+{
+  "timestamp_utc": "2026-11-30T01:43:41.207738+00:00",
+  "vectorstore": "C:\\ProyectoIA_Skillnest\\vectorstore_iso14067_cs600_ov90",
+  "modelo_embeddings": "models/gemini-embedding-001",
+  "consultas": [
+    {
+      "pregunta": "¿Cuál es el procedimiento de asignación de emisiones entre coproductos según la NCh-ISO 14067:2019?",
+      "k": 3,
+      "recuperados": 3,
+      "latencia_busqueda_ms": 1097.73,
+      "resultados": [
+        {
+          "posicion": 1,
+          "id_chunk": "norma_d42831bf80d1f3b890825faa_c0003",
+          "distancia": 0.46474,
+          "fuente": "NCh-ISO 14067:2019",
+          "apartado": "6.4.6.2",
+          "apartado_contenedor": "6.4.6.2",
+          "titulo": "Procedimiento de asignación",
+          "tipo_contenido": "apartado",
+          "caracter": "cuerpo_normativo",
+          "pagina_pdf_inicio": 37,
+          "pagina_pdf_fin": 37,
+          "pagina_norma_inicio": 25,
+          "pagina_norma_fin": 25
+        },
+        {
+          "posicion": 2,
+          "id_chunk": "norma_d42831bf80d1f3b890825faa_c0002",
+          "distancia": 0.47599,
+          "fuente": "NCh-ISO 14067:2019",
+          "apartado": "6.4.6.2",
+          "apartado_contenedor": "6.4.6.2",
+          "titulo": "Procedimiento de asignación",
+          "tipo_contenido": "apartado",
+          "caracter": "cuerpo_normativo",
+          "pagina_pdf_inicio": 37,
+          "pagina_pdf_fin": 37,
+          "pagina_norma_inicio": 25,
+          "pagina_norma_fin": 25
+        },
+        {
+          "posicion": 3,
+          "id_chunk": "norma_e8327f3f8936c48a5201b211_c0002",
+          "distancia": 0.49699,
+          "fuente": "NCh-ISO 14067:2019",
+          "apartado": "5.5",
+          "apartado_contenedor": "5.5",
+          "titulo": "Prioridad del enfoque científico",
+          "tipo_contenido": "apartado",
+          "caracter": "cuerpo_normativo",
+          "pagina_pdf_inicio": 26,
+          "pagina_pdf_fin": 26,
+          "pagina_norma_inicio": 14,
+          "pagina_norma_fin": 14
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cuál es el procedimiento de asignación de emisiones entre coproductos según la NCh-ISO 14067:2019?",
+      "k": 6,
+      "recuperados": 6,
+      "latencia_busqueda_ms": 1039.18,
+      "resultados": [
+        {
+          "posicion": 1,
+          "id_chunk": "norma_d42831bf80d1f3b890825faa_c0003",
+          "distancia": 0.46474,
+          "fuente": "NCh-ISO 14067:2019",
+          "apartado": "6.4.6.2",
+          "apartado_contenedor": "6.4.6.2",
+          "titulo": "Procedimiento de asignación",
+          "tipo_contenido": "apartado",
+          "caracter": "cuerpo_normativo",
+          "pagina_pdf_inicio": 37,
+          "pagina_pdf_fin": 37,
+          "pagina_norma_inicio": 25,
+          "pagina_norma_fin": 25
+        },
+        {
+          "posicion": 2,
+          "id_chunk": "norma_d42831bf80d1f3b890825faa_c0002",
+          "distancia": 0.47599,
+          "fuente": "NCh-ISO 14067:2019",
+          "apartado": "6.4.6.2",
+          "apartado_contenedor": "6.4.6.2",
+          "titulo": "Procedimiento de asignación",
+          "tipo_contenido": "apartado",
+          "caracter": "cuerpo_normativo",
+          "pagina_pdf_inicio": 37,
+          "pagina_pdf_fin": 37,
+          "pagina_norma_inicio": 25,
+          "pagina_norma_fin": 25
+        },
+        {
+          "posicion": 3,
+          "id_chunk": "norma_e8327f3f8936c48a5201b211_c0002",
+          "distancia": 0.49699,
+          "fuente": "NCh-ISO 14067:2019",
+          "apartado": "5.5",
+          "apartado_contenedor": "5.5",
+          "titulo": "Prioridad del enfoque científico",
+          "tipo_contenido": "apartado",
+          "caracter": "cuerpo_normativo",
+          "pagina_pdf_inicio": 26,
+          "pagina_pdf_fin": 26,
+          "pagina_norma_inicio": 14,
+          "pagina_norma_fin": 14
+        },
+        {
+          "posicion": 4,
+          "id_chunk": "norma_d4d4f2f809790dbd70676091_c0004",
+          "distancia": 0.50965,
+          "fuente": "NCh-ISO 14067:2019",
+          "apartado": "6.4.6.3",
+          "apartado_contenedor": "6.4.6.3",
+          "titulo": "Procedimientos de asignación para la reutilización y reciclado",
+          "tipo_contenido": "apartado",
+          "caracter": "cuerpo_normativo",
+          "pagina_pdf_inicio": 37,
+          "pagina_pdf_fin": 38,
+          "pagina_norma_inicio": 25,
+          "pagina_norma_fin": 26
+        },
+        {
+          "posicion": 5,
+          "id_chunk": "norma_d42831bf80d1f3b890825faa_c0004",
+          "distancia": 0.51191,
+          "fuente": "NCh-ISO 14067:2019",
+          "apartado": "6.4.6.2",
+          "apartado_contenedor": "6.4.6.2",
+          "titulo": "Procedimiento de asignación",
+          "tipo_contenido": "apartado",
+          "caracter": "cuerpo_normativo",
+          "pagina_pdf_inicio": 37,
+          "pagina_pdf_fin": 37,
+          "pagina_norma_inicio": 25,
+          "pagina_norma_fin": 25
+        },
+        {
+          "posicion": 6,
+          "id_chunk": "norma_8a792f84c07a0130b86e8af6_c0005",
+          "distancia": 0.519,
+          "fuente": "NCh-ISO 14067:2019",
+          "apartado": "D.4",
+          "apartado_contenedor": "D.4",
+          "titulo": "Procedimiento de asignación de bucle abierto",
+          "tipo_contenido": "apartado",
+          "caracter": "anexo_informativo",
+          "pagina_pdf_inicio": 59,
+          "pagina_pdf_fin": 61,
+          "pagina_norma_inicio": 47,
+          "pagina_norma_fin": 49
+        }
+      ]
+    }
+  ],
+  "comparaciones": [
+    {
+      "pregunta": "¿Cuál es el procedimiento de asignación de emisiones entre coproductos según la NCh-ISO 14067:2019?",
+      "k_primero": 3,
+      "k_segundo": 6,
+      "coincidencias_ids": 3,
+      "ids_adicionales_segundo": 3,
+      "latencia_primero_ms": 1097.73,
+      "latencia_segundo_ms": 1039.18
+    }
+  ],
+  "nota": "Distancias de Chroma; no equivalen a precisión. Los embeddings de las consultas consumen API."
+}

@@ -1,0 +1,13 @@
+{
+  "pregunta": "¿Qué requisitos existen para utilizar factores de emisión específicos de un proveedor de electricidad?",
+  "criterio": "Requisitos y condiciones directamente pertinentes",
+  "estado": "provisional",
+  "alcance_revision": "12 chunks del apartado 6.4.9.4 y 1 chunk del apartado 5.12",
+  "ids_relevantes": [
+    "norma_6b0ca775f8199bfce6e55edd_c0000",
+    "norma_c09bdc3260795d74fd8976df_c0000",
+    "norma_c09bdc3260795d74fd8976df_c0001",
+    "norma_c09bdc3260795d74fd8976df_c0002",
+    "norma_c09bdc3260795d74fd8976df_c0005"
+  ]
+}

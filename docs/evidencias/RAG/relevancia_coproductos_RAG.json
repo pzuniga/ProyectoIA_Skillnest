@@ -1,0 +1,15 @@
+{
+  "pregunta": "¿Cuál es el procedimiento de asignación de emisiones entre coproductos según la NCh-ISO 14067:2019?",
+  "criterio": "Jerarquía de asignación, requisitos generales, aplicación uniforme y análisis de sensibilidad",
+  "estado": "provisional",
+  "alcance_revision": "6 chunks del apartado 6.4.6.2, 2 chunks del apartado 6.4.6.1 y 3 chunks complementarios recuperados por Chroma",
+  "ids_relevantes": [
+    "norma_096f4b2ec79aba3db0eaca26_c0000",
+    "norma_096f4b2ec79aba3db0eaca26_c0001",
+    "norma_d42831bf80d1f3b890825faa_c0000",
+    "norma_d42831bf80d1f3b890825faa_c0001",
+    "norma_d42831bf80d1f3b890825faa_c0002",
+    "norma_d42831bf80d1f3b890825faa_c0003",
+    "norma_d42831bf80d1f3b890825faa_c0005"
+  ]
+}

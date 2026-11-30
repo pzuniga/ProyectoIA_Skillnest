@@ -1,0 +1,13 @@
+{
+  "pregunta": "¿En qué condiciones se pueden utilizar datos secundarios en un estudio de huella de carbono de producto?",
+  "criterio": "Condiciones de uso de datos secundarios, prioridad de datos primarios y documentación requerida",
+  "estado": "provisional",
+  "alcance_revision": "10 chunks del apartado 6.3.5 y 4 chunks complementarios recuperados por Chroma",
+  "ids_relevantes": [
+    "norma_abbd7cad47967fdb4a84c196_c0000",
+    "norma_abbd7cad47967fdb4a84c196_c0001",
+    "norma_abbd7cad47967fdb4a84c196_c0003",
+    "norma_abbd7cad47967fdb4a84c196_c0004",
+    "norma_e405b96e4c54e221e9a591e2_c0001"
+  ]
+}
