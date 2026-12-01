@@ -243,7 +243,6 @@ class PruebasSeguridadRAG(unittest.TestCase):
 
         self.assertIsNone(trace_id_var.get())
 
-    
     # --------------------------------------------------------
     # 3.4. Aislamiento del Trace ID entre consultas
     # --------------------------------------------------------
