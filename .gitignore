@@ -50,3 +50,17 @@ credenciales.json
 
 # Respaldos locales
 /requirements_backup.txt
+
+# Cache de pytest
+.pytest_cache/
+
+# Registros operacionales locales
+/rag_logs_proyecto.jsonl
+/docs/trazas_hcp.jsonl
+/docs/eventos_hcp.jsonl
+/docs/aprobaciones_hcp.jsonl
+/docs/registros_hcp.jsonl
+
+# Copias locales de respaldo
+*.backup.py
+

@@ -294,20 +294,26 @@ mis_riesgos = [
 # Revision independiente de aspectos metodologicos,
 # evidencia normativa y cambios relevantes del sistema.
 #
-# Los puntos de supervision corresponden a procedimientos
-# propuestos y no necesariamente automatizados.
+# Los riesgos R01, R02 y R10 cuentan con supervision
+# humana integrada al servicio RAG mediante LangGraph.
+#
+# Los demas puntos corresponden a procedimientos
+# de revision tecnica y operativa.
 
 puntos_supervision = {
 
     "R01": (
         "Revisor tecnico: validar la cobertura documental "
-        "antes de aceptar una respuesta normativa."
+        "antes de liberar una respuesta normativa. "
+        "Supervision integrada mediante LangGraph "
+        "y verificada en los ensayos del Gate 2."
     ),
 
     "R02": (
         "Revisor tecnico: validar los requisitos, "
         "recomendaciones y condiciones metodologicas "
-        "antes de utilizar la respuesta."
+        "antes de liberar la respuesta. "
+        "Control integrado en grafo_supervision_rag_proyecto.py."
     ),
 
     "R03": (
@@ -323,12 +329,14 @@ puntos_supervision = {
     "R05": (
         "Revisor tecnico: aprobar o rechazar nuevas "
         "versiones del prompt antes de su activacion. "
-        "Integracion del grafo al RAG pendiente."
+        "Integracion de este control al despliegue pendiente."
     ),
 
     "R06": (
         "Responsable del proyecto: revisar informacion "
-        "sensible antes de publicar o compartir los logs."
+        "sensible antes de publicar o compartir los logs. "
+        "Auditoria implementada en "
+        "auditoria_privacidad_proyecto.py."
     ),
 
     "R07": (
@@ -343,16 +351,19 @@ puntos_supervision = {
         "la capacidad de operacion."
     ),
 
+    "R09": (
+        "Revisor tecnico: comprobar la correspondencia "
+        "entre las afirmaciones y las fuentes citadas."
+    ),
+
     "R10": (
         "Revisor tecnico: verificar la suficiencia "
-        "de evidencia antes de utilizar una respuesta "
-        "en un estudio de HCP."
+        "de evidencia antes de liberar una respuesta. "
+        "Control demostrado mediante el rechazo "
+        "del escenario EF03 del Gate 2."
     )
 
 }
-
-
-
 
 # ============================================================
 # 5. CALCULO Y PRESENTACION DE LA MATRIZ DE RIESGOS

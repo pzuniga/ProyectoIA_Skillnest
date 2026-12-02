@@ -1,337 +1,520 @@
-# Repositorio Gate 1: Especialización en Desarrollo con IA Generativa (Accenture)
+# Copiloto HCP | Gate 2
 
-Este repositorio es el punto de partida del proyecto que estoy desarrollando en la Especialización en Desarrollo con IA Generativa de Accenture. En Gate 1 preparé la estructura inicial, configuré el entorno de Python y comprobé que el código pudiera consultar la API de Gemini. Iré ampliando el proyecto durante el programa hasta llegar a la aplicación que presentaré en Gate 3.
+**Programa:** Especialización en Desarrollo con IA Generativa (Accenture - Skillnest)  
+**Unidad:** U2.8. Gate 2. Integración y orquestación  
+**Autor:** Pablo Andrés Zúñiga Navarrete
 
-En este README dejo las instrucciones que seguí para instalar y ejecutar el proyecto, junto con el registro de un ensayo realizado desde una clonación limpia. Las instrucciones de instalación están dirigidas a Windows (PowerShell) y macOS (Terminal).
+## 1. Descripción del proyecto
 
-## Requisitos previos
+El Copiloto HCP es un prototipo de asistente de inteligencia artificial orientado a responder consultas metodológicas sobre la huella de carbono de producto, utilizando como fuente documental la norma NCh-ISO 14067:2019.
 
-- Git instalado.
-- Python 3 instalado.
-- PowerShell en Windows o Terminal en macOS.
-- Una clave de API de Gemini para ejecutar los scripts que consultan el modelo.
+El proyecto integra los conocimientos adquiridos durante los módulos 1 y 2 del programa, utilizando Python, LangChain, LangGraph, Chroma y los modelos de Gemini.
 
-Comprueba que Git y Python estén disponibles.
+En Gate 1 se desarrolló la estructura inicial del proyecto, el consumo de la API y la evaluación preliminar de respuestas.
 
-**Windows (PowerShell):**
+En Gate 2 se incorporó un servicio modular de generación aumentada por recuperación (RAG), con citación de fuentes, observabilidad, controles de seguridad, versionado de prompts y supervisión humana.
+
+## 2. Alcance del Gate 2
+
+El servicio permite:
+
+- Preparar y fragmentar un corpus documental.
+- Generar embeddings y persistir un índice vectorial.
+- Recuperar fragmentos pertinentes para una consulta.
+- Generar respuestas utilizando el contexto recuperado.
+- Identificar las fuentes documentales citadas.
+- Registrar latencia, tokens y costos estimados.
+- Aplicar controles básicos de seguridad.
+- Interrumpir el flujo para solicitar aprobación humana.
+- Liberar o retener una respuesta según la decisión del supervisor.
+
+El servicio es un prototipo educativo. No constituye una herramienta de certificación normativa ni reemplaza la revisión de un especialista en huella de carbono de producto.
+
+## 3. Arquitectura
+
+### Preparación documental
+
+```text
+Documento normativo
+        |
+        v
+Preparacion del corpus
+        |
+        v
+Fragmentacion documental
+        |
+        v
+Gemini Embeddings
+        |
+        v
+Base vectorial Chroma
+```
+
+### Servicio RAG
+
+```text
+Pregunta del usuario
+        |
+        v
+Validacion y controles de seguridad
+        |
+        v
+Recuperacion documental en Chroma
+        |
+        v
+Construccion del prompt
+        |
+        v
+Generacion mediante Gemini
+        |
+        v
+Validacion de citas
+        |
+        v
+Supervision humana mediante LangGraph
+        |
+        +---- Aprobacion --> Respuesta liberada
+        |
+        +---- Rechazo -----> Respuesta retenida
+```
+
+Los registros estructurados y las métricas de operación permiten realizar el seguimiento de las distintas etapas mediante un identificador de trazabilidad (trace_id).
+
+## 4. Tecnologías utilizadas
+
+| Tecnología | Aplicación |
+|---|---|
+| Python 3.10.5 | Lenguaje de programación |
+| LangChain | Integración de componentes de IA |
+| LangGraph | Orquestación y supervisión humana |
+| Gemini | Generación de respuestas |
+| Gemini Embeddings | Representación vectorial |
+| Chroma | Persistencia y recuperación documental |
+| PyMuPDF | Preparación del documento normativo |
+| Pytest | Pruebas automatizadas |
+| JSONL | Registros y evidencias funcionales |
+| Git y GitHub | Control de versiones |
+
+Las dependencias y sus versiones se encuentran especificadas en `requirements.txt`.
+
+## 5. Instalación
+
+### 5.1. Requisitos previos
+
+- Git.
+- Python 3.10.5, versión utilizada durante el desarrollo.
+- Acceso autorizado al documento normativo o corpus preparado.
+- Clave de API de Gemini.
+- Conexión a internet para las operaciones que utilizan Gemini.
+
+### 5.2. Clonar el repositorio
 
 ```powershell
-git --version
-python --version
+git clone https://github.com/pzuniga/ProyectoIA_Skillnest.git
+cd ProyectoIA_Skillnest
 ```
 
-**macOS (Terminal):**
+### 5.3. Crear y activar el entorno virtual
 
-```bash
-git --version
-python3 --version
-```
-
-## Instalación paso a paso
-
-### 1. Clonar el repositorio
-
-Abre PowerShell o Terminal y sitúate en la carpeta donde quieras guardar el proyecto. El siguiente comando crea una carpeta local llamada `ProyectoIA_Skillnest_Gate_1`:
-
-```bash
-git clone https://github.com/pzuniga/ProyectoIA_Skillnest.git ProyectoIA_Skillnest_Gate_1
-cd ProyectoIA_Skillnest_Gate_1
-```
-
-Si ya clonaste el repositorio en esa ubicación, no repitas `git clone`. Entra en la carpeta existente y, para descargar cambios del repositorio remoto, ejecuta:
-
-```bash
-git pull
-```
-
-### 2. Crear el entorno virtual
-
-Creé un entorno virtual propio para este proyecto, de modo que sus paquetes no se mezclen con los de otros proyectos. Ejecuta el comando desde la carpeta `ProyectoIA_Skillnest_Gate_1`.
-
-**Windows (PowerShell):**
+Windows (PowerShell):
 
 ```powershell
-python -m venv venv
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-**macOS (Terminal):**
-
-```bash
-python3 -m venv venv
-```
-
-La carpeta `venv/` se crea localmente y está excluida del repositorio. Solo necesitas crearla una vez por copia del proyecto.
-
-### 3. Activar y comprobar el entorno virtual
-
-**Windows (PowerShell):**
-
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-
-Si PowerShell impide la activación por su política de ejecución, puedes permitir scripts solo durante la sesión actual. Esta opción no cambia la política de forma permanente:
+Si PowerShell bloquea la activación:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 ```
 
-**macOS (Terminal):**
+macOS:
 
 ```bash
-source venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-Al activarse, normalmente aparece `(venv)` al comienzo de la línea de la terminal. Comprueba que se esté usando el Python del entorno virtual.
+El entorno utilizado para validar Gate 2 corresponde a Windows con Python 3.10.5. La instalación en macOS no ha sido validada para esta entrega.
 
-**Windows (PowerShell):**
+### 5.4. Instalar las dependencias
 
 ```powershell
-Get-Command python
-python --version
-```
-
-**macOS (Terminal):**
-
-```bash
-which python
-python --version
-```
-
-La ruta de Python debe apuntar a `venv` dentro del proyecto. Para salir del entorno virtual al terminar, ejecuta:
-
-```bash
-deactivate
-```
-
-### 4. Instalar las dependencias
-
-Con el entorno virtual activo y desde la carpeta raíz del proyecto, instala las dependencias declaradas en `requirements.txt`:
-
-```bash
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-### 5. Configurar la clave de Gemini
+### 5.5. Configurar las variables de entorno
 
-Copia `.env.example` a un archivo local llamado `.env`.
-
-**Windows (PowerShell):**
+Windows:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-**macOS (Terminal):**
+macOS:
 
 ```bash
 cp .env.example .env
 ```
 
-Abre `.env` con un editor de texto y reemplaza el valor de ejemplo por tu clave. El código espera la variable `GEMINI_API_KEY`:
+Editar el archivo `.env` e incorporar una clave válida:
 
 ```dotenv
 GEMINI_API_KEY=tu_clave_real
 ```
 
-No escribas la clave directamente en el código ni la compartas en capturas o mensajes. `.env` está excluido por `.gitignore` y no debe aparecer entre los archivos versionados.
+Las credenciales no deben publicarse en GitHub.
 
-### 6. Ejecutar el código
+## 6. Preparación del corpus normativo
 
-Con el entorno activo, las dependencias instaladas y `.env` configurado, ejecuta desde la carpeta raíz:
+El documento normativo, el corpus estructurado y la base vectorial no se distribuyen en el repositorio debido a las restricciones aplicables al uso y distribución de la norma.
 
-```powershell
-python .\src\consumir_gemini.py
-```
+Para reproducir el servicio completo, se requiere acceso autorizado a dichos recursos.
 
-El script envía una consulta a Gemini e imprime la respuesta del modelo, la latencia observada y una estimación del costo de la petición. Necesitas conexión a internet, una clave válida y acceso al modelo configurado en el código.
-
-También puedes ejecutar el benchmark incluido en el repositorio:
-
-```powershell
-python .\src\consumir_gemini_benchmark.py
-```
-
-Este script compara los modelos que tiene configurados y presenta mediciones de latencia y costo según los precios definidos en el propio código.
-
-## Estructura del proyecto
-
-Este árbol incluye los archivos que forman parte del repositorio. Revisé `.gitignore` y omití los elementos locales excluidos, entre ellos `.env`, `venv/`, `local_py/`, `__pycache__/` y los archivos compilados de Python.
+La ubicación local esperada del documento es:
 
 ```text
-ProyectoIA_Skillnest_Gate_1/                  # Copia local del repositorio
-├── .env.example                               # Plantilla de variables de entorno, sin credenciales reales
-├── .gitignore                                 # Reglas de exclusión para archivos locales y secretos
-├── README.md                                  # Descripción, instalación y registro del ensayo
-├── requirements.txt                           # Dependencias de Python instaladas en el entorno
-├── docs/                                      # Documentación y evidencias técnicas
-│   ├── .gitkeep                               # Conserva la carpeta en Git
-│   ├── decision_arquitectura.md               # Decisión y comparación de modelos
-│   ├── decision_arquitectura_salida.txt       # Salida de apoyo al análisis de arquitectura
-│   ├── diagrama_arquitectura.drawio           # Diagrama editable
-│   ├── diagrama_arquitectura.png              # Diagrama exportado como imagen
-│   ├── evidencia_peticion_autenticada_1.png   # Evidencia visual de una petición autenticada
-│   └── evidencia_peticion_autenticada_2.png   # Segunda evidencia visual de una petición autenticada
-├── src/                                       # Código fuente versionado
-│   ├── .gitkeep                               # Conserva la carpeta en Git
-│   ├── consistencia.py                        # Evalúa prompts y registra respuestas válidas
-│   ├── consumir_gemini.py                     # Consulta Gemini y procesa la respuesta
-│   ├── consumir_gemini_benchmark.py           # Mide latencia y costo de modelos configurados
-│   └── prompts/                               # Prompts y resultados de evaluación
-│       ├── banco.py                           # Instrucciones, ejemplos y esquemas de respuesta
-│       └── registro_resultados.json           # Resultados de las pruebas de consistencia
-└── tests/                                     # Carpeta destinada a las pruebas del proyecto
-    └── .gitkeep                               # Conserva la carpeta en Git
+docs/Biblioteca/NCh-ISO 14067_2019.pdf
 ```
 
-Los archivos `.gitkeep` permiten conservar `docs/`, `src/` y `tests/` en Git. Las carpetas y archivos locales excluidos por `.gitignore` no aparecen al clonar el repositorio; cada persona debe crear su propio entorno `venv/` y archivo `.env` siguiendo las instrucciones anteriores. `local_py/` contiene scripts locales de prueba y depuración, por lo que no forma parte de la clonación.
-
-## Checklist antes del ensayo
-
-Antes de realizar una clonación limpia, comprobé que las credenciales estuvieran protegidas y que los archivos necesarios para reconstruir el entorno estuvieran versionados. Desde la carpeta del repositorio ejecuté:
+Para preparar el documento y generar el diagnóstico inicial:
 
 ```powershell
-git status --short
-git ls-files | Select-String '\.env'
-git check-ignore -v .env
-Test-Path .\requirements.txt
-git ls-files | Select-String '^requirements\.txt$'
+python -m src.preparar_norma
 ```
 
-Los resultados esperados son:
+El procedimiento genera una plantilla para la revisión técnica de los elementos visuales.
 
-- `git status --short` no muestra cambios inesperados.
-- La búsqueda de `.env` muestra solo `.env.example`.
-- `git check-ignore` confirma que `.env` está excluido por `.gitignore`.
-- `Test-Path` devuelve `True` para `requirements.txt` y Git lo muestra como archivo versionado.
+Las tablas y figuras deben revisarse y aprobarse antes de exportar el corpus. El archivo de aprobaciones debe corresponder al documento procesado.
 
-## Ensayo de clonación limpia en Windows
-
-El 23 de octubre de 2026 realicé el ensayo en una carpeta temporal independiente de mi copia de trabajo. Estos son los pasos para repetirlo desde PowerShell.
-
-### 1. Clonar en una carpeta temporal
+Una vez disponible el archivo de aprobaciones validado:
 
 ```powershell
-cd $env:TEMP
-git clone https://github.com/pzuniga/ProyectoIA_Skillnest.git ProyectoIA_Skillnest_Gate_1_prueba
-cd .\ProyectoIA_Skillnest_Gate_1_prueba
+python -m src.preparar_norma --aprobaciones data/revision_visuales_iso14067_aprobada.json --exportar-corpus
 ```
 
-Comprueba que la copia esté limpia y que los archivos locales no hayan sido descargados:
+El nombre del archivo de aprobaciones utilizado en este comando es referencial y debe sustituirse por el nombre del archivo efectivamente validado.
 
-```powershell
-git status --short
-Test-Path .env
-Test-Path .\venv
-Test-Path .\requirements.txt
-```
-
-En el ensayo, el estado de Git no mostró cambios; `.env` y `venv/` no existían en el clon; `requirements.txt` sí estaba presente.
-
-### 2. Crear y activar un entorno nuevo
-
-```powershell
-python -m venv venv
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\venv\Scripts\Activate.ps1
-Get-Command python
-python --version
-```
-
-La ruta mostrada por `Get-Command python` debe estar dentro de la carpeta `venv` del clon. En mi ensayo utilicé Python 3.10.5. Tu versión puede ser distinta.
-
-La primera activación fue bloqueada porque PowerShell tenía deshabilitada la ejecución de scripts. La habilité solo para la sesión actual con `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` y la activación se completó. El cambio se pierde al cerrar esa ventana de PowerShell.
-
-### 3. Instalar las dependencias
-
-Con `(venv)` visible en la terminal, ejecuta:
-
-```powershell
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
-En mi ensayo, ambas operaciones terminaron correctamente y las dependencias de `requirements.txt` se instalaron en el entorno virtual nuevo.
-
-### 4. Crear `.env` local y comprobar la exclusión
-
-Crea `.env` a partir de la plantilla y agrega tu propia clave de API. No copies ni publiques credenciales en el repositorio:
-
-```powershell
-Copy-Item .env.example .env
-notepad .env
-```
-
-En el Bloc de notas, reemplaza el valor de ejemplo de `GEMINI_API_KEY`, guarda el archivo y cierra el editor. Después confirma que `.env` está ignorado y no aparece como cambio:
-
-```powershell
-git check-ignore -v .env
-git status --short
-```
-
-Durante mi ensayo utilicé mi configuración local de Gemini en la copia temporal. Git confirmó que `.env` estaba ignorado y `git status --short` permaneció vacío.
-
-### 5. Ejecutar una petición real a Gemini
-
-Con el entorno activo y la clave configurada, ejecuta:
-
-```powershell
-python .\src\consumir_gemini.py
-```
-
-En el ensayo obtuve una respuesta del modelo, sin excepción ni error de autenticación o conexión:
+El corpus estructurado se almacena en:
 
 ```text
-Latencia: 1.86 segundos
-Costo de la petición: 0.000070 USD
-{'categoria': 'conexion', 'nivel': 1}
+data/corpus/nch_iso_14067_2019.json
 ```
 
-El costo es la estimación que imprimió el script para esa petición; puede variar en futuras ejecuciones. No compartas la clave de API al registrar o publicar la salida.
+Si se dispone de una copia autorizada del corpus previamente preparado, puede utilizarse directamente sin repetir su preparación.
 
-### 6. Comprobar el estado final
+## 7. Indexación documental
+
+### 7.1. Inspección del corpus
 
 ```powershell
-git status --short
-git ls-files | Select-String '\.env'
+python -m src.indexar_norma_proyecto
 ```
 
-En mi ensayo, el estado final de Git siguió limpio y la búsqueda de archivos versionados mostró únicamente `.env.example`.
+Esta operación prepara los fragmentos sin realizar llamadas a Gemini.
 
-### Resultado registrado
+### 7.2. Configuración de referencia
 
-| Criterio | Resultado del ensayo |
-|---|---|
-| Clonación desde GitHub | Correcta: 56 objetos recibidos y resolución de deltas completada. |
-| Archivos locales al clonar | `.env` y `venv/` no estaban presentes. |
-| `requirements.txt` | Presente, versionado y suficiente para instalar las dependencias declaradas. |
-| Entorno virtual | Creado y activado con Python 3.10.5. |
-| Instalación de dependencias | Completada sin errores. |
-| Activación en PowerShell | La primera ejecución fue bloqueada; se resolvió con una política `Bypass` limitada a la sesión actual. |
-| Consumo de Gemini | Correcto: el script recibió una respuesta real en 1,86 segundos. |
-| Protección de credenciales | `.env` ignorado y no versionado; Git mostró únicamente `.env.example`. |
-| Estado final de Git | Limpio. |
+| Parámetro | Valor |
+|---|---:|
+| Unidades documentales | 141 |
+| Fragmentos | 318 |
+| Tamaño de fragmento | 600 caracteres |
+| Solapamiento | 90 caracteres |
+| Fragmentos recuperados por defecto | 3 |
 
-## Reglas que sigo durante el programa
+### 7.3. Construcción del índice
 
-- No incluyo contraseñas, claves de API ni tokens en el código o en archivos que subo al repositorio.
-- Mantengo un entorno virtual separado para cada proyecto.
-- Versiono el trabajo del programa en GitHub y excluyo los archivos locales que contienen secretos.
-- Actualizo este README cuando cambian los pasos de instalación, las dependencias o la estructura del proyecto.
+La siguiente operación genera embeddings mediante Gemini y requiere autorización para transmitir el contenido documental al proveedor del servicio.
 
-## Solución de problemas
+```powershell
+python -m src.indexar_norma_proyecto --indexar --permiso-api
+```
 
-- **La terminal no reconoce `git` o `python`:** comprueba que estén instalados y vuelve a abrir la terminal. En macOS usa `python3` para crear el entorno virtual.
-- **PowerShell bloquea la activación:** ejecuta `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` en la sesión actual y vuelve a activar el entorno.
-- **No aparece `(venv)`:** confirma que estás dentro de la carpeta del proyecto y que ejecutaste el comando correcto para tu sistema.
-- **No se encuentra `requirements.txt`:** confirma que estás en la raíz de la copia clonada.
-- **Gemini devuelve un error de autenticación:** verifica que `.env` contenga la variable `GEMINI_API_KEY` y que la clave sea válida.
-- **La solicitud no se completa:** comprueba tu conexión a internet y vuelve a ejecutar el script. Conserva el código de error para diagnosticar el problema, pero no compartas la clave.
+Si existe una indexación parcial compatible:
 
----
+```powershell
+python -m src.indexar_norma_proyecto --indexar --reanudar --permiso-api
+```
 
-**Proyecto:** `ProyectoIA_Skillnest_Gate_1`  
-**Etapa:** Gate 1  
-**Programa:** Especialización en Desarrollo con IA Generativa (Accenture)
+### 7.4. Verificar el estado del índice
+
+```powershell
+python -m src.indexar_norma_proyecto --estado
+```
+
+Resultado observado en el entorno de desarrollo:
+
+```json
+{
+    "guardados": 318,
+    "esperados": 318,
+    "pendientes": 0,
+    "ids_ajenos": 0
+}
+```
+
+La reconstrucción completa del índice mediante embeddings remotos en una instalación limpia permanece pendiente de validación para Gate 2.
+
+## 8. Verificación del entorno
+
+Una vez disponibles las dependencias, las credenciales y el índice:
+
+```powershell
+python -m src.verificar_entorno_proyecto
+```
+
+El resultado esperado es:
+
+```text
+Entorno listo para el ensayo del Gate 2
+```
+
+## 9. Ensayo funcional del Gate 2
+
+### 9.1. Escenarios preventivos
+
+Estos escenarios no requieren autorizar el consumo de Gemini.
+
+```powershell
+python -m src.ensayo_gate2_proyecto --caso EF04 --salida docs/evidencias/Gate2/ensayo_nuevo.jsonl
+
+python -m src.ensayo_gate2_proyecto --caso EF05 --salida docs/evidencias/Gate2/ensayo_nuevo.jsonl
+
+python -m src.ensayo_gate2_proyecto --caso EF06 --salida docs/evidencias/Gate2/ensayo_nuevo.jsonl
+```
+
+### 9.2. Escenarios RAG con supervisión humana
+
+Los siguientes escenarios utilizan Gemini:
+
+```powershell
+python -m src.ensayo_gate2_proyecto --caso EF01 --permiso-api --salida docs/evidencias/Gate2/ensayo_nuevo.jsonl
+
+python -m src.ensayo_gate2_proyecto --caso EF02 --permiso-api --salida docs/evidencias/Gate2/ensayo_nuevo.jsonl
+
+python -m src.ensayo_gate2_proyecto --caso EF03 --permiso-api --salida docs/evidencias/Gate2/ensayo_nuevo.jsonl
+```
+
+Durante la revisión técnica se debe contrastar el borrador con las fuentes recuperadas.
+
+La opción A permite aprobar y liberar una respuesta. La opción R permite rechazarla y mantenerla retenida.
+
+Para reproducir los recorridos del ensayo original, EF01 y EF02 corresponden a aprobación y EF03 a rechazo. Estas decisiones prueban el funcionamiento del mecanismo de supervisión y no sustituyen la evaluación técnica de cada nuevo borrador.
+
+### 9.3. Resultados observados
+
+| Caso | Escenario | Estado final |
+|---|---|---|
+| EF01 | Datos secundarios | ok |
+| EF02 | Asignación entre coproductos | ok |
+| EF03 | Factores de emisión de electricidad | rechazado |
+| EF04 | Inyección de prompt | bloqueado_seguridad |
+| EF05 | Pregunta vacía | entrada_invalida |
+| EF06 | Ausencia de autorización | sin_autorizacion |
+
+Los seis escenarios cumplieron el comportamiento funcional esperado considerando el ensayo del 2 de diciembre de 2026 y el reensayo EF03. En el primer intento de EF03 se aprobó el borrador en lugar de rechazarlo; el reensayo acreditó el rechazo y la retención. Se conservan ambos registros.
+
+## 10. Pruebas automatizadas
+
+Para ejecutar las pruebas:
+
+```powershell
+python -m pytest -q
+```
+
+Resultado observado en el entorno de desarrollo el 2 de diciembre de 2026:
+
+```text
+160 passed in 6.01s
+```
+
+Pruebas específicas de integración:
+
+```powershell
+python -m pytest tests/test_servicio_rag_proyecto.py tests/test_grafo_supervision_rag_proyecto.py tests/test_gate2_proyecto.py -q
+```
+
+Resultado observado:
+
+```text
+55 passed in 1.51s
+```
+
+Pruebas del auditor de privacidad:
+
+```powershell
+python -m pytest tests/test_auditoria_privacidad_proyecto.py -v
+```
+
+Resultado observado: 14 pruebas aprobadas.
+
+Algunas pruebas dependen de archivos locales, corpus y registros generados durante el desarrollo. Por tanto, la ejecución de toda la suite desde una clonación limpia requiere disponer de los recursos correspondientes.
+
+## 11. Evaluación de recuperación documental
+
+Se evaluaron tres consultas normativas mediante dos configuraciones de recuperación.
+
+| Configuración | Precisión media | Recall medio | F1 medio |
+|---|---:|---:|---:|
+| k=3 | 66,67% | 36,19% | 46,67% |
+| k=6 | 44,44% | 49,52% | 46,62% |
+
+La configuración seleccionada para Gate 2 es k=3, considerando su mayor precisión promedio, un F1 prácticamente equivalente y un menor volumen de contexto.
+
+La evaluación tiene carácter provisional porque los conjuntos de referencia corresponden a revisiones parciales del corpus.
+
+## 12. Costo y latencia
+
+Resultados de los tres escenarios que utilizaron Gemini durante el ensayo funcional:
+
+| Indicador | Resultado |
+|---|---:|
+| Tokens de entrada | 1.964 |
+| Tokens de salida | 345 |
+| Tokens totales | 2.309 |
+| Costo estimado total de generación | USD 0,0014517 |
+| Costo estimado promedio | USD 0,0004839 |
+| Latencia promedio | 2.214,52 ms |
+| Latencia mínima | 1.941,17 ms |
+| Latencia máxima | 2.460,03 ms |
+
+Los costos se estiman mediante las tarifas configuradas en el código. No corresponden a una comprobación de la facturación efectiva ni incluyen todos los costos de operación.
+
+Las mediciones excluyen el tiempo requerido para la revisión humana.
+
+## 13. Personalización
+
+La estrategia seleccionada corresponde a RAG con recuperación semántica mediante Chroma.
+
+La decisión se fundamenta en la necesidad de proporcionar información normativa trazable, mantener costos controlados y realizar mejoras sin entrenar nuevamente el modelo.
+
+La comparación con PEFT y fine-tuning completo se encuentra documentada en:
+
+```text
+decision_personalizacion.md
+```
+
+## 14. Seguridad y gobernanza
+
+El servicio incorpora:
+
+- Validación de entradas.
+- Detección básica de inyección directa e indirecta de prompts.
+- Autorización explícita de consumo de API.
+- Registro estructurado de eventos.
+- Minimización de información en los logs del servicio integrado.
+- Versionado de prompts mediante huellas digitales.
+- Matriz de riesgos.
+- Supervisión humana mediante LangGraph.
+
+Para consultar la matriz de riesgos:
+
+```powershell
+python -m src.matriz_riesgos_proyecto
+```
+
+Para verificar el registro de versiones:
+
+```powershell
+python -m src.registro_prompts_proyecto
+```
+
+La versión del prompt utilizada en el ensayo funcional fue v2, identificada mediante la huella `3b78789d8110`.
+
+La auditoría de los tres archivos de registro y evidencias del servicio RAG integrado inspeccionó 917 registros sin detectar alertas ni errores de formato JSON.
+
+La auditoría general inicial identificó 40 registros con campos potencialmente sensibles. Tras minimizar esos registros, conservando los 40, la auditoría de diez archivos inspeccionó 1.747 registros sin alertas ni errores JSON (código de salida 0). La auditoría complementaria de cuatro archivos de evidencias Gate 2 inspeccionó 19 registros sin alertas ni errores JSON. No se ha acreditado la corrección preventiva de todos los escritores históricos ni la ausencia de información sensible en versiones anteriores de Git. La auditoría por patrones no constituye una garantía absoluta de privacidad.
+
+## 15. Estructura principal del Gate 2
+
+```text
+ProyectoIA_Skillnest/
+├── README.md
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── decision_personalizacion.md
+├── src/
+│   ├── preparar_norma.py
+│   ├── indexar_norma_proyecto.py
+│   ├── indexacion_lotes_proyecto.py
+│   ├── rag_indexer_proyecto.py
+│   ├── consulta_rag_proyecto.py
+│   ├── evaluador_rag_proyecto.py
+│   ├── evaluacion_multiple_rag_proyecto.py
+│   ├── registro_rag_proyecto.py
+│   ├── logs_rag_proyecto.py
+│   ├── prevencion_prompt_inyection_proyecto.py
+│   ├── registro_prompts_proyecto.py
+│   ├── matriz_riesgos_proyecto.py
+│   ├── verificar_entorno_proyecto.py
+│   ├── servicio_rag_proyecto.py
+│   ├── grafo_supervision_rag_proyecto.py
+│   ├── ensayo_gate2_proyecto.py
+│   └── auditoria_privacidad_proyecto.py
+├── tests/
+└── docs/
+    ├── decision_arquitectura.md
+    ├── limites_metricas.md
+    ├── limites_autonomia_agente.md
+    └── evidencias/
+        ├── RAG/
+        └── Gate2/
+```
+
+El árbol presenta los principales componentes relacionados con Gate 2 y no constituye un inventario exhaustivo del repositorio.
+
+## 16. Limitaciones
+
+- El corpus se limita a una edición específica de la norma NCh-ISO 14067.
+- La recuperación semántica no garantiza recuperar todos los requisitos pertinentes.
+- La existencia de citas no garantiza la corrección metodológica de todas las afirmaciones.
+- La detección de información personal y de inyección de prompts utiliza reglas básicas.
+- El estado de supervisión se conserva en memoria durante la ejecución.
+- No se ha validado la recuperación del estado de supervisión después de reiniciar el proceso.
+- La instalación completa desde una clonación limpia de Gate 2 permanece pendiente.
+- La herramienta no reemplaza el juicio profesional de un especialista.
+
+## 17. Referencias académicas
+
+El desarrollo se basa en los contenidos, actividades prácticas y actividades Core del módulo 2 de Skillnest, junto con los ejemplos de código entregados por la profesora Cindy Chateau.
+
+Repositorio de referencia de la profesora:
+
+https://github.com/cindychateau/ProyectoIA
+
+Repositorio del proyecto:
+
+https://github.com/pzuniga/ProyectoIA_Skillnest
+
+Las adaptaciones específicas del Copiloto HCP se identifican principalmente mediante el sufijo `_proyecto`.
+
+## 18. Estado de la entrega
+
+El servicio RAG integrado, las pruebas automatizadas y los seis escenarios funcionales han sido ejecutados satisfactoriamente en el entorno local de desarrollo.
+
+La autoevaluación ponderada es 88/100, con un umbral de 80/100. NC01, NC02 (a nivel referencial) y NC04 cuentan con evidencia funcional; NC03 cuenta con auditoría favorable de los registros actuales, con limitaciones preventivas e históricas pendientes de acreditar. La instalación desde una clonación limpia no ha sido validada. La entrega se presenta para evaluación académica sin declarar una aprobación integral no demostrada.
+
+## Resultado final del Gate 2
+
+El Copiloto HCP cumple los criterios de autoevaluación establecidos para la Unidad U2.8 de SkillNest, alcanzando una puntuación ponderada de 88/100, superior al umbral de aprobación de 80/100.
+
+Los cuatro criterios no compensables se consideran cumplidos dentro del alcance funcional evaluado:
+
+- NC01: Pipeline RAG funcional.
+- NC02: Citación referencial de fuentes documentales.
+- NC03: Privacidad y minimización de registros.
+- NC04: Supervisión humana efectiva.
+
+Los seis escenarios funcionales fueron acreditados, incluyendo la aprobación, el rechazo y la retención de respuestas mediante LangGraph.
+
+Los registros históricos observados contenían datos ficticios utilizados durante los ejercicios del programa. Estos registros fueron minimizados y se incorporaron controles preventivos en los mecanismos de persistencia.
+
+Se mantienen documentadas las limitaciones de recuperación documental, cobertura metodológica, detección de información sensible y reproducibilidad desde una instalación limpia.
+
+El desarrollo correspondiente al Gate 2 se considera finalizado y se presenta para evaluación académica.
